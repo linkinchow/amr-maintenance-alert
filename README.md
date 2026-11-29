@@ -1,5 +1,7 @@
 # AMR 维护开始／结束 → 飞书卡片
 
+> **已并入 azure-alert M11（2026-11）**：新部署请使用 [azure-alert](https://github.com/linkinchow/azure-alert) 的 M11 AMR 维护提醒（部署向导里勾选"M11 AMR 维护提醒"），它和其他 Azure 告警共用同一套 Router、飞书路由和自检。本仓库保留，供已部署的环境参考；从本方案迁移到 M11 时，确认 M11 工作后删除本方案的规则 `ala-amr-health-events` 和 `ag-amr-maintenance-feishu`、`logic-amr-maintenance-feishu`，否则同一次维护会收到两张卡片。
+
 Azure Managed Redis（AMR）开始维护和维护结束时，把 Resource Health 事件推送成飞书交互卡片。卡片版式与 [azure-alert](https://github.com/linkinchow/azure-alert) 一致。部署和验证都不会对 Redis 做维护、重启或故障转移。
 
 [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Flinkinchow%2Famr-maintenance-alert%2Fmain%2Fazuredeploy.json/createUIDefinitionUri/https%3A%2F%2Fraw.githubusercontent.com%2Flinkinchow%2Famr-maintenance-alert%2Fmain%2Fui%2FcreateUiDefinition.json)
